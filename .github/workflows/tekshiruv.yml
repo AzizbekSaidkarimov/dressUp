@@ -1,0 +1,40 @@
+name: Tekshiruv
+on:
+  push: { branches: [main] }
+  pull_request:
+permissions: { contents: read }
+jobs:
+  tekshiruv:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env: { POSTGRES_PASSWORD: test }
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v6
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+        env: { TEST_DATABASE_URL: 'postgres://postgres:test@localhost:5432/postgres' }
+      - run: npm run build:web
+  telefon:
+    # Telefonga o‘rnatilgan ilovani yangilaydi. EXPO_TOKEN va EAS_PROJECT_ID qo‘shilgandan keyin ishlaydi.
+    needs: tekshiruv
+    if: github.event_name == 'push' && vars.EAS_PROJECT_ID != ''
+    runs-on: ubuntu-latest
+    env:
+      EAS_PROJECT_ID: ${{ vars.EAS_PROJECT_ID }}
+      EXPO_PUBLIC_API_URL: ${{ vars.API_URL }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v6
+        with: { node-version: 22, cache: npm }
+      - uses: expo/expo-github-action@v9
+        with: { eas-version: latest, token: '${{ secrets.EXPO_TOKEN }}' }
+      - run: npm ci
+      - run: eas update --channel production --environment production --message "$XABAR" --non-interactive
+        env: { XABAR: '${{ github.event.head_commit.message }}' }

@@ -1,0 +1,10 @@
+const uses: Record<string, string> = {
+  'Google Gemini': '<li><b>Google (Gemini AI):</b> faqat “AI yordami”ni yoqsangiz, kiyim rasmi, kiyimlar ro‘yxati, joy nomi va ob-havo. Email va ismingiz yuborilmaydi. Biz tekin tarifdan foydalanamiz: Google yuborilgan rasm va matndan o‘z mahsulotlarini yaxshilash uchun foydalanadi, ularni Google tekshiruvchilari ko‘rishi mumkin. Shuning uchun odam yoki shaxsiy ma’lumot ko‘ringan rasm yubormang. AI yordami faqat 18 yoshdan kattalar uchun.</li>',
+  Claude: '<li><b>Anthropic (Claude AI):</b> faqat “AI yordami”ni yoqsangiz, kiyim rasmi, kiyimlar ro‘yxati, joy nomi va ob-havo. Email va ismingiz yuborilmaydi.</li>',
+};
+export const privacy = (ai: string, look: boolean) => `<!doctype html><html lang="uz"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>DressUp maxfiylik siyosati</title>
+<style>body{font:17px/1.6 system-ui,sans-serif;max-width:660px;margin:40px auto;padding:0 20px;color:#1B1130}h2{margin-top:1.6em}</style>
+<h1>DressUp maxfiylik siyosati</h1><p>DressUp ob-havoga qarab shkafingizdan kiyim tanlaydi. Buning uchun quyidagi ma’lumotni ishlatadi.</p>
+<h2>Nimani saqlaymiz</h2><ul><li>Email manzilingiz va ismingiz. Google orqali kirsangiz, ular Google’dan olinadi. Google parolingizni ko‘rmaymiz.</li><li>Parolingizning qaytarib bo‘lmaydigan izi (hash).</li><li>Kiyimlaringiz, ularning rasmlari, safarlaringiz, kiyilgan kunlar, baholaringiz va AI chizgan to‘plam rasmlari.</li></ul>
+<h2>Kimga yuboriladi</h2><ul><li><b>Open-Meteo:</b> ob-havo uchun taxminan 1 km gacha yaxlitlangan koordinata, ismingizsiz.</li>${uses[ai] ?? ''}${look ? '<li><b>Cloudflare (Workers AI):</b> “AI yordami” yoqilgan bo‘lib, 3D rasm so‘rasangiz, shu to‘plamdagi kiyim rasmlari, turi va rangi.</li>' : ''}<li><b>Brevo:</b> tasdiqlash xati yuborish uchun email manzilingiz.</li></ul><p>Ma’lumotni sotmaymiz va reklama uchun bermaymiz.</p>
+<h2>O‘chirish</h2><p>Ilovada Profil, Maxfiylik va ruxsatlar, Hisobni o‘chirish tugmasi hisobingiz va barcha rasmlaringizni bazadan darhol o‘chiradi.</p></html>`;

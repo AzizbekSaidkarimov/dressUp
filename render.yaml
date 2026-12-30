@@ -1,0 +1,33 @@
+# Render: New > Blueprint > shu repozitoriy. GitHub’dagi main yangilansa va tekshiruvlar o‘tsa, server o‘zi yangilanadi.
+services:
+  - type: web
+    name: dressup
+    runtime: node
+    plan: free
+    region: frankfurt
+    branch: main
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm run start:server
+    healthCheckPath: /health
+    autoDeployTrigger: checksPass
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: APP_SECRET
+        generateValue: true
+      - key: DATABASE_URL # Neon’dan olinadi
+        sync: false
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: GOOGLE_CLIENT_SECRET
+        sync: false
+      - key: GEMINI_API_KEY # ixtiyoriy, tekin: bo‘lmasa AI o‘chiq, qoidalar ishlaydi
+        sync: false
+      - key: CLOUDFLARE_ACCOUNT_ID # ixtiyoriy, tekin: 3D rasm uchun
+        sync: false
+      - key: CLOUDFLARE_API_TOKEN
+        sync: false
+      - key: BREVO_API_KEY # ixtiyoriy: bo‘lmasa email kodi so‘ralmaydi
+        sync: false
+      - key: MAIL_FROM
+        sync: false
